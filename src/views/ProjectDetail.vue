@@ -2,25 +2,23 @@
   <div class="min-h-screen bg-gray-900 text-gray-100">
     <section class="py-20 px-4">
       <div class="container mx-auto max-w-6xl">
-        <!-- 返回按钮 -->
         <div class="mb-8">
-          <router-link 
-            to="/projects" 
+          <router-link
+            to="/projects"
             class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg border border-gray-700 transition-all duration-300"
           >
-            <span>←</span>
+            <span>&larr;</span>
             返回列表
           </router-link>
         </div>
 
-        <!-- 项目标题和技术标签 -->
         <div class="mb-12">
           <h1 class="text-3xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
             {{ projectTitle }}
           </h1>
           <div class="flex flex-wrap gap-2 mb-6">
-            <span 
-              v-for="tag in projectTags" 
+            <span
+              v-for="tag in projectTags"
               :key="tag"
               class="bg-blue-900/50 text-blue-400 text-xs font-medium px-3 py-1 rounded-full"
             >
@@ -42,167 +40,154 @@
           </div>
         </div>
 
-        <!-- 详细内容区域 -->
         <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 prose prose-invert max-w-none">
           <div v-if="projectId === 'ai-assistant'">
             <h2>项目背景</h2>
-            <p>针对校园教务咨询场景开发的 AI 问答系统，旨在将复杂的教务规章制度、私有知识文档与传统查询 API 整合进大模型对话中。项目以若依后台为基础，升级为 Spring AI 驱动的校园智能知识库助手，覆盖 Agent 工具调度、RAG 私有知识库、SSE 流式会话与分布式会话管控。</p>
+            <p>基于 RuoYi-Vue、Spring Boot 3 与独立 Python Agent 构建的校园知识问答和学生个人业务查询平台。Java 门户负责认证、权限、限流、缓存、会话、文档管理及个人数据查询；Python Agent 负责公开知识检索、Prompt 组装、模型流式生成与学生频道的白名单工具选择。</p>
 
             <h2>核心亮点</h2>
             <ul>
-              <li><strong>Agent 工具调度与接口原子化</strong>：通过 Spring AI Function Calling 将成绩查询、校园卡余额等传统业务接口工具化接入，结合若依 Token 鉴权实现用户身份安全透传</li>
-              <li><strong>RAG 私有知识库闭环</strong>：打通“前端上传 - OSS 云端存储 - 后端异步拉取 - 文档清洗分块 - Redis 向量化存储”全链路，落库约 500+ 条校园规章向量数据</li>
-              <li><strong>专有问答准确率显著提升</strong>：采用 500 到 800 Token 粒度语义分块与 Top-K（K=3）向量召回，专有业务问答准确率由基座模型约 35% 提升至 88% 以上</li>
-              <li><strong>SSE 流式响应与分布式会话记忆</strong>：首字响应时间控制在 400ms 到 600ms，单节点 2G 堆内存下稳定支撑 150 到 200 级并发流式长连接</li>
+              <li><strong>双服务职责拆分</strong>：公开问答由 Java 完成限流、会话 Scope 和首轮缓存，再通过 WebClient 请求 Python RAG 服务；Python 完成查询向量化、RediSearch Top-K 检索、Prompt 组装与流式生成。</li>
+              <li><strong>学生数据最小权限访问</strong>：Java 从登录上下文解析学生身份；Python 不连接 MySQL，也不接收或生成用户、学生身份参数，仅能按白名单选择成绩和余额工具并携短时回调令牌访问 Java 内部接口。</li>
+              <li><strong>可追溯的文档入库链路</strong>：使用 Spring AI 处理文件 SHA-256 去重、OSS 存储、Tika 解析、文本切分、Embedding 与 Redis VectorStore 写入删除。</li>
+              <li><strong>会话与流式治理</strong>：Redis 保存按公开或学生频道隔离的会话，SSE 统一处理超时、异常、客户端断开与上游取消；公共首轮回答使用带知识库版本的共享缓存。</li>
             </ul>
 
-            <h2>架构设计与技术栈</h2>
+            <h2>技术栈</h2>
             <ul>
-              <li>核心框架: RuoYi, Spring Boot 4.0.3, Spring Security, JWT</li>
-              <li>AI 能力接入: Spring AI 1.0.0-M6, 通义千问 OpenAI Compatible API, Function Calling</li>
-              <li>知识库链路: 阿里云 OSS, TikaDocumentReader, TokenTextSplitter, Redis Vector Store, RAG</li>
-              <li>稳定性治理: Redis, SSE, ChatMemory, Token 动态截断, Redis ZSET/Lua 限流</li>
+              <li>Java 门户：RuoYi-Vue、Spring Boot 3、MySQL、Redis、OSS</li>
+              <li>AI Agent：Python、RediSearch、通义千问兼容接口、SSE</li>
+              <li>知识库导入：Spring AI、Tika、TokenTextSplitter、Embedding、Redis VectorStore</li>
+              <li>验证与观测：Python 单元测试、Java 测试编译、指标端点与 RAG 评测脚本</li>
             </ul>
 
-            <h2>技术实现细节</h2>
-            <h3>1. Agent 工具调度与接口原子化</h3>
-            <p>统一配置大模型工具，将传统校园业务接口原子化后纳入大模型调度流，使模型能够按需自主调用业务能力：</p>
-            <ul>
-              <li>将成绩查询、校园卡余额查询等传统 CRUD 接口接入 Spring AI Function Calling</li>
-              <li>复用若依原生 Token 拦截链路完成用户身份透传与数据隔离</li>
-              <li>让系统从“知识问答”演进到“问答 + 工具办理”一体化校园助手</li>
-            </ul>
+            <h2>实现要点</h2>
+            <h3>公开问答链路</h3>
+            <p>请求经 Java 门户限流并绑定会话范围，未命中首轮缓存时转发至 Python Agent。Agent 返回回答片段和来源，Java 透传为 SSE 并写回会话和缓存。</p>
 
-            <h3>2. RAG 私有知识库与云端入库链路</h3>
-            <p>针对教务规章与制度说明易产生大模型幻觉的问题，项目构建了基于阿里云 OSS 的自动化知识入库流水线：</p>
-            <ul>
-              <li>实现“前端上传 - OSS 存储 - 后端异步拉取 - 文档清洗分块 - Redis 向量化存储”的完整闭环</li>
-              <li>采用 500 到 800 Token 粒度进行语义分块，累计落库约 500+ 条校园规章向量数据</li>
-              <li>基于 Top-K（K=3）向量召回动态补充上下文，使专有问答准确率显著提升</li>
-            </ul>
+            <h3>学生个人业务链路</h3>
+            <p>成绩、余额等确定性问题由 Java 直接查询；其余问题使用绑定身份与会话的短时令牌回调。公开频道不会调用个人工具，Python 服务不可用时由 Java 返回明确错误。</p>
 
-            <h3>3. 异步流式响应体验优化</h3>
-            <p>针对大模型推理带来的长时阻塞问题，在会话控制层基于原生异步推送组件封装流式长连接：</p>
-            <ul>
-              <li>将大模型首字响应时间稳定控制在 400ms 到 600ms</li>
-              <li>前端补充断线重连与富文本实时渲染机制，优化交互体验</li>
-              <li>将同步阻塞转为事件驱动的流式推送链路，降低接口等待体感</li>
-            </ul>
-
-            <h3>4. 长连接异步化与分布式会话管控</h3>
-            <p>针对大模型长轮询导致的工作线程耗尽问题，项目自研分布式会话记忆与 Token 动态截断机制：</p>
-            <ul>
-              <li>底层依托 Redis 存储多轮对话上下文，实现会话记忆分布式持久化</li>
-              <li>结合滑动窗口算法进行 Token 动态截断，阈值控制为最近 10 轮对话或 4096 Token</li>
-              <li>在单节点 2G JVM 堆配置下，压测支撑 150 到 200 级并发流式长连接且无 OOM</li>
-            </ul>
+            <h3>指标边界</h3>
+            <p>项目提供检索、模型流式、首字响应、完整会话和缓存等指标采集位置，以及 Ground Truth 驱动的评测脚本。仓库未预置命中率、延迟、缓存命中率或文档数量等结论，相关数值应由真实环境运行产生。</p>
           </div>
 
           <div v-else-if="projectId === 'order-system'">
             <h2>项目背景</h2>
-            <p>针对校园内计算中心与实验室资源高度紧缺、预约抢占常伴随瞬时高并发流量的业务痛点，开发分布式微服务调度中台，实现实体座位与虚拟算力等异构资源的高效分配与预约履约。项目聚焦高并发防超卖、异步削峰、统一鉴权与实时通知，是校园资源调度场景下的完整工程化实践。</p>
+            <p>面向实验室工位、设备和计算节点的 Java 后端预约平台。用户可按日期和时间段预约资源，在确认期限内确认；未确认预约会自动过期并释放占用。项目将 Redis 原子校验、Redis Stream 异步落库、RabbitMQ 超时处理与 WebSocket 状态通知串成完整流程。</p>
 
             <h2>核心亮点</h2>
             <ul>
-              <li><strong>高并发防超卖与分布式锁控制</strong>：Redis + Lua 预扣减配合 Redisson 分布式锁，JMeter 500 瞬时并发下单机抢座接口 QPS 峰值达 1200+，P99 延迟稳定在 50ms 内</li>
-              <li><strong>MQ 异步削峰与超时关单链路</strong>：RabbitMQ 将数据库瞬时写入 QPS 从 1000 压平至约 100，并通过死信队列完成 15 分钟超时自动取消</li>
-              <li><strong>策略模式驱动资源分配引擎</strong>：抽象实体座位与虚拟算力点分配差异，解耦核心调度逻辑与资源规则</li>
-              <li><strong>网关统一鉴权与全链路无状态上下文</strong>：Spring Cloud Gateway + JWT + WebSocket 打通鉴权、上下文透传与预约结果实时推送</li>
+              <li><strong>Redis Lua 原子预约校验</strong>：在 Redis 内检查同一用户重复时间段、按分钟容量上限和预约元数据；成功后写入 Redis Stream，若写入失败则撤销本次占用。</li>
+              <li><strong>异步落库与失败补偿</strong>：Stream 消费者按资源获取 Redisson 锁，在 MySQL 事务中再次校验后持久化。重复消息以预约 ID 保持幂等，连续失败后执行 Redis 补偿并转入失败 Stream。</li>
+              <li><strong>超时状态机</strong>：RabbitMQ TTL + DLX 驱动超时处理，发布确认、重发任务和到期兜底任务共同保证 PENDING 预约可被处理为 EXPIRED。</li>
+              <li><strong>条件状态流转与通知</strong>：确认、取消、过期和完成均携带旧状态条件，规避确认与超时并发竞争；Gateway 校验 Redis Token 后透传身份，事务提交后通过 WebSocket 推送状态。</li>
             </ul>
 
-            <h2>架构设计与技术栈</h2>
+            <h2>技术栈</h2>
             <ul>
-              <li>微服务生态: Spring Cloud, Spring Boot, Gateway, JWT</li>
-              <li>核心中间件: Redis, RabbitMQ, Redisson, Lua, MyBatis-Plus, MySQL</li>
-              <li>业务支撑能力: WebSocket 实时推送, 异构资源分配策略, 高并发预约链路</li>
+              <li>Spring Boot 2.6、Spring Cloud Gateway、Nacos</li>
+              <li>MyBatis-Plus、MySQL、Redis、Lua、Redis Stream、Redisson</li>
+              <li>RabbitMQ TTL + DLX、WebSocket</li>
+              <li>JDK 8+、Maven、Redis 6.2+、MySQL 8、RabbitMQ、Nacos</li>
             </ul>
 
-            <h2>技术实现细节</h2>
-            <h3>1. 高并发防超卖与分布式锁控制</h3>
-            <p>针对秒杀级并发预约场景，项目摒弃传统数据库行锁，将并发冲突尽可能拦截在缓存层：</p>
-            <ul>
-              <li>使用 Redis + Lua 实现库存预扣减的原子性操作</li>
-              <li>结合 Redisson 分布式锁处理极端情况下的并发安全问题，降低资源超卖风险</li>
-              <li>JMeter 500 瞬时并发压测下，系统单机抢座接口 QPS 峰值达到 1200+，核心逻辑 P99 延迟稳定在 50ms 内</li>
-            </ul>
+            <h2>实现要点</h2>
+            <h3>预约执行流程</h3>
+            <p>Gateway 校验 Token 并透传用户身份，预约服务校验资源与时间段；Lua 记录占用和元数据后将任务写入 Stream。消费者落库成功后发送超时消息并推送 PENDING 状态，用户确认或超时消费将状态推进至后续状态。</p>
 
-            <h3>2. MQ 异步削峰与超时关单链路</h3>
-            <p>针对同步创建订单导致的数据库连接池瓶颈，项目引入消息队列进行流量削峰与超时回收：</p>
-            <ul>
-              <li>利用 RabbitMQ 将数据库瞬时写入 QPS 从约 1000 压低并平滑至约 100</li>
-              <li>构建预约超时监听组件，借助死信队列完成 15 分钟超时自动取消</li>
-              <li>在提升系统吞吐量的同时，避免轮询扫表带来的额外数据库压力</li>
-            </ul>
+            <h3>可靠性处理</h3>
+            <p>服务启动会先处理 Pending List，并通过 XAUTOCLAIM 接管失效消费者遗留的消息；锁获取、数据库写入或 ACK 失败时不会提前确认消息。取消、过期和完成均通过幂等 Lua 释放 Redis 占用。</p>
 
-            <h3>3. 策略模式驱动的资源分配引擎</h3>
-            <p>面对实体座位与虚拟算力点等异构资源的分配差异，项目在架构层面引入策略模式提升可扩展性：</p>
-            <ul>
-              <li>通过工厂类动态路由至实体座位分配、云端算力调度等具体策略实现</li>
-              <li>将核心调度逻辑与业务规则解耦，便于新增资源类型和分配规则</li>
-              <li>满足校园实验资源调度系统的长期扩展需求</li>
-            </ul>
-
-            <h3>4. 网关统一鉴权与全链路无状态上下文</h3>
-            <p>为了支撑微服务链路下的统一接入、身份校验与实时反馈，项目在入口层和通知层做了整合：</p>
-            <ul>
-              <li>搭建 Spring Cloud Gateway 统一流量入口，通过全局过滤器集成 JWT 校验</li>
-              <li>依托网关 Header 透传、ThreadLocal 与拦截器实现用户身份的安全穿透和服务间无状态化隔离</li>
-              <li>结合 WebSocket 实现预约结果的客户端实时异步双向推送</li>
-            </ul>
+            <h3>验证范围</h3>
+            <p>现有单元与契约测试覆盖重复预约、有限容量竞争、Stream 幂等、Pending 恢复、锁失败、Redis 补偿、超时竞态和非法状态转换；尚未替代真实中间件集成测试与压测。</p>
           </div>
 
           <div v-else-if="projectId === 'ai-oj-sandbox'">
             <h2>项目背景</h2>
-            <p>针对传统 OJ 平台报错信息生硬、缺乏教学引导的痛点，开发并上线集成 LLM 辅助纠错的编程练习平台。系统覆盖代码编写、判题执行、异常分析、AI 启发式辅导与跨云部署能力，目标是让判题平台从“给结果”升级到“可讲解、可引导、可部署”的智能助教系统。</p>
+            <p>基于 Spring Boot 3、MyBatis-Plus、MySQL 和 Vue 3 的简易在线判题系统，包含题目管理、代码评测、AI 辅导以及前后端部署能力，服务于编程练习与错误分析场景。</p>
 
             <h2>核心亮点</h2>
             <ul>
-              <li><strong>LangChain4j 大模型辅导引擎</strong>：对接通义千问模型，围绕错误代码、异常堆栈与运行上下文生成结构化调试建议，平均生成耗时控制在 2 到 3 秒</li>
-              <li><strong>轻量级代码评测链路</strong>：基于 ProcessBuilder 实现 Java / C++ 编译运行与标准输出比对，支撑在线判题闭环</li>
-              <li><strong>长耗时链路异步化重构</strong>：通过自定义参数优化线程池并异步化沙箱执行与 AI 诊断任务，降低高并发提交下的线程耗尽风险</li>
-              <li><strong>低成本全栈云原生部署</strong>：前端基于 Vercel 边缘节点自动构建，后端在阿里云通过 Docker Compose 编排 Spring Boot 3 与 MySQL 环境上线</li>
+              <li><strong>题目与测试用例管理</strong>：提供题目及测试用例的增删改查，并支持题目详情和测试用例查询。</li>
+              <li><strong>简易判题闭环</strong>：支持 Java 与 C++ 的编译运行及标准输出比对，完成从代码提交到判题结果的基础流程。</li>
+              <li><strong>AI 流式辅导</strong>：基于 LangChain4j 和 DashScope Qwen，结合题目内容、错误代码与错误输出，通过 SseEmitter 返回流式调试建议。</li>
+              <li><strong>前后端部署</strong>：Vue 3、TailwindCSS 和 Monaco Editor 构建交互界面；Docker Compose 编排服务，Vercel 前端可将 API 请求代理到后端。</li>
             </ul>
 
-            <h2>架构设计与技术栈</h2>
+            <h2>技术栈</h2>
             <ul>
-              <li>核心框架: Spring Boot 3.3.5, MyBatis-Plus 3.5.7, MySQL 8.0</li>
-              <li>AI 能力接入: LangChain4j 0.36.2, DashScope / qwen-plus, SSE 流式输出</li>
-              <li>前端体系: Vue 3, Vite 5, TailwindCSS, Monaco Editor, Vercel</li>
-              <li>部署方案: Docker, Docker Compose, 阿里云宿主机, CORS 与安全组配置</li>
+              <li>后端：Spring Boot 3.3.5、MyBatis-Plus 3.5.7、MySQL 8.0</li>
+              <li>AI：LangChain4j 0.36.2、DashScope / qwen3.7-plus、SSE</li>
+              <li>前端：Vue 3、Vite 5、TailwindCSS、Monaco Editor</li>
+              <li>部署：Docker、Docker Compose、Vercel 反向代理配置</li>
             </ul>
 
-            <h2>技术实现细节</h2>
-            <h3>1. LangChain4j 大模型辅导引擎</h3>
-            <p>系统对接阿里云通义千问大模型，为传统 OJ 平台补足“错误解释”和“调试建议”能力：</p>
+            <h2>实现要点</h2>
+            <h3>判题与辅导接口</h3>
+            <p>判题接口接收题目 ID、语言和代码，运行 Java 或 C++ 的简易评测；AI 辅导接口接收题目内容、错误代码和错误输出，通过 SSE 持续返回建议。</p>
+
+            <h3>部署边界</h3>
+            <p>项目支持 Docker Compose 一键启动，初始化 SQL 可创建题目和测试用例数据。判题模块当前采用 ProcessBuilder 简易沙箱，适合演示和轻量使用，不适合在缺少更严格隔离的情况下直接暴露到公网高风险场景。</p>
+          </div>
+
+          <div v-else-if="projectId === 'distributed-im'">
+            <h2>项目背景</h2>
+            <p>基于 Spring Boot、Netty、WebSocket 与 Protobuf 的分布式即时通讯学习项目，重点实现 IM Server 的基础设施：TCP 长连接、JWT CONNECT 鉴权、多设备 Session、消息持久化、ACK/Retry、Sequence 增量同步、Redis 在线路由与 RabbitMQ 跨节点实时投递。项目参考 WildfireChat 的设计思路，但未复用其源码、包名、MQTT 协议或工程结构。</p>
+
+            <h2>核心亮点</h2>
             <ul>
-              <li>使用 LangChain4j 对接 DashScope 的 qwen-plus 模型</li>
-              <li>自动捕获编译失败、运行报错等异常上下文，通过结构化 Prompt 模板生成调试建议</li>
-              <li>平均生成耗时控制在 2 到 3 秒，实现从“判题机”到“智能助教”的能力升级</li>
+              <li><strong>长连接与协议处理</strong>：Netty TCP 服务使用长度字段解决粘包拆包，并依次处理 Protobuf 解码、空闲检测、CONNECT 鉴权、心跳、消息和 Session 清理；浏览器端通过 WebSocket JSON 适配同一套消息业务服务。</li>
+              <li><strong>多设备会话管理</strong>：以 userId + deviceId 为粒度建立 Channel 映射；同设备重连时替换旧连接，断开清理依赖 connectionId ownership 校验，避免旧连接误删新 Session。</li>
+              <li><strong>可靠投递与消息同步</strong>：在线消息经过 Push、Pending ACK、MESSAGE_ACK 与超时重试；客户端按 messageId 去重。重连后以会话 Sequence 增量同步历史消息，补齐离线或实时投递失败造成的缺口。</li>
+              <li><strong>跨节点实时路由</strong>：Redis 保存用户设备到服务节点的路由，TTL 与服务心跳清理脏数据；RabbitMQ Direct Exchange 仅负责跨节点实时转发，MySQL 保持消息事实源。</li>
             </ul>
 
-            <h3>2. 轻量级代码评测与安全执行链路</h3>
-            <p>围绕在线判题的基础能力，系统提供 Java / C++ 代码编译运行与标准输出校验机制：</p>
+            <h2>技术栈</h2>
             <ul>
-              <li>使用 Java 原生 ProcessBuilder 构建判题执行链路，覆盖编译、运行、异常捕获与输出比对</li>
-              <li>支持题目、测试用例与判题结果的完整数据流转</li>
-              <li>在轻量级演示场景下兼顾实现成本、可用性与后续沙箱强化空间</li>
+              <li>Java 17+、Spring Boot 3.3、Netty 4.1、Spring WebSocket</li>
+              <li>Protobuf over TCP、JSON over WebSocket、JWT</li>
+              <li>MySQL 8.4、MyBatis-Plus、Redis 7.4、RabbitMQ 4.0</li>
+              <li>Vue 3、TypeScript、Vite、Docker Compose、JUnit 与 Spring Boot 集成测试</li>
             </ul>
 
-            <h3>3. 长耗时链路异步化重构</h3>
-            <p>针对代码沙箱安全运行与大模型推理双重叠加带来的长时阻塞，项目对关键链路进行了异步化重构：</p>
+            <h2>实现要点</h2>
+            <h3>消息身份与幂等</h3>
+            <p>客户端生成 clientMessageId，服务端生成全局 messageId；消息表通过业务消息、客户端消息和会话 Sequence 的唯一约束保持幂等。ACK 表示某台设备处理了实时 Push，Sequence Sync 则用于恢复历史消息，两者职责分离。</p>
+
+            <h3>可靠性边界</h3>
+            <p>当前投递语义为 At-Least-Once，而非 Exactly Once。ACK 丢失会有限重试，客户端负责去重；跨节点转发或 Redis 路由不可用时，后续可通过 Sequence Sync 恢复。仓库提供本地工程基线和回归测试，但不将其表述为生产容量或生产级容灾结论。</p>
+          </div>
+
+          <div v-else-if="projectId === 'agentflow-contribution'">
+            <h2>贡献背景</h2>
+            <p>AgentFlow 是一个多智能体运行时项目，采用 Java API、Python Worker 与 Redis、PostgreSQL 组合，为不同编排框架提供持久化执行状态、事件流和可观测界面。本次以 Pull Request #49 向上游仓库提交多租户 API Key 鉴权能力，并已合并。</p>
+
+            <h2>贡献内容</h2>
             <ul>
-              <li>基于自定义参数优化的核心线程池拆分判题任务与 AI 诊断任务</li>
-              <li>将同步阻塞链路改造成异步执行，降低高并发提交场景下工作线程被长时间占用的风险</li>
-              <li>配合 SSE 输出流式辅导结果，改善用户等待体验</li>
+              <li><strong>多租户 API Key 鉴权</strong>：新增可开关的 API Key 配置，通过认证过滤器解析调用方身份、所属租户和角色，并将鉴权结果传递至后续请求处理。</li>
+              <li><strong>租户级数据隔离</strong>：为 Agent 和 Run 数据模型、数据库迁移及接口响应增加 tenant_id；服务与仓储查询按租户约束，避免跨租户读取和操作。</li>
+              <li><strong>双端接口收敛</strong>：同步修改 Java Spring Boot API 与 Python 服务的 Agent、Run、Event 接口处理，使鉴权和租户上下文在不同服务层保持一致。</li>
+              <li><strong>配置与测试</strong>：增加认证环境变量、访问控制单元测试和租户隔离 Web 测试，覆盖未授权、角色不足和跨租户访问等路径。</li>
             </ul>
 
-            <h3>4. 低成本全栈云原生部署</h3>
-            <p>系统采用彻底的前后端分离与跨云部署方案，在保证成本可控的同时完成真实上线：</p>
+            <h2>技术范围</h2>
             <ul>
-              <li>前端基于 Vue3 依托 Vercel 实现边缘节点零配置 CI/CD 与全球加速</li>
-              <li>后端在阿里云宿主机上通过 Docker Compose 编排 Spring Boot 3 与 MySQL 服务</li>
-              <li>通过精细化配置全局 CORS 策略与云安全组规则，解决复杂跨域与服务隔离问题</li>
+              <li>Java 21、Spring Boot 3、JPA、Spring Data JPA</li>
+              <li>Python Worker、SQLAlchemy、Alembic</li>
+              <li>PostgreSQL 16、Redis Streams 与 Pub/Sub、SSE</li>
+              <li>Next.js 15、TypeScript、LangGraph 等编排适配器</li>
             </ul>
+
+            <h2>合并记录</h2>
+            <p>PR #49 已合并至上游仓库，包含 2 个提交，涉及 44 个文件、1136 行新增和 90 行删除。该页面只描述本人提交并被合并的多租户鉴权改动；AgentFlow 其余运行时能力属于上游开源项目。</p>
+
+            <h2>实现要点</h2>
+            <h3>请求访问控制</h3>
+            <p>认证过滤器根据配置的 API Key 生成调用方 Principal，将租户和角色写入请求上下文。端点在执行 Agent、Run 和事件操作前校验权限，并将租户条件下推到数据访问层。</p>
+
+            <h3>数据模型演进</h3>
+            <p>数据库迁移为 Agent、Run 增加 tenant_id，接口响应同步包含该字段。由数据模型、服务层与接口层共同维护隔离约束，而不是仅在前端或单一入口处进行判断。</p>
           </div>
 
           <div v-else>
@@ -230,22 +215,30 @@ const projectId = computed(() => route.params.id as string)
 
 const projectTitle = computed(() => {
   if (projectId.value === 'ai-assistant') {
-    return '校园智能知识库助手'
+    return '校园智能知识库问答平台'
   } else if (projectId.value === 'order-system') {
-    return '校园信息实验室资源调度与预约系统'
+    return '实验室资源预约与库存同步平台'
   } else if (projectId.value === 'ai-oj-sandbox') {
-    return 'AI-OJ 智能算法辅助评测系统'
+    return 'Simple AI OJ'
+  } else if (projectId.value === 'distributed-im') {
+    return '分布式即时通讯服务'
+  } else if (projectId.value === 'agentflow-contribution') {
+    return 'AgentFlow 多租户鉴权开源贡献'
   }
   return '项目详情'
 })
 
 const projectTags = computed(() => {
   if (projectId.value === 'ai-assistant') {
-    return ['Spring AI', 'Redis Vector Store', 'OSS', 'Function Calling', 'SSE', 'RuoYi']
+    return ['RuoYi-Vue', 'Spring Boot 3', 'Python Agent', 'Redis Stack', 'RediSearch', 'SSE']
   } else if (projectId.value === 'order-system') {
-    return ['Spring Cloud', 'Redis', 'RabbitMQ', 'Redisson', 'Lua', 'WebSocket']
+    return ['Spring Boot', 'Gateway + Nacos', 'Redis Stream', 'RabbitMQ TTL + DLX', 'Redisson + Lua', 'WebSocket']
   } else if (projectId.value === 'ai-oj-sandbox') {
-    return ['Spring Boot 3', 'MyBatis-Plus', 'LangChain4j', 'DashScope', 'Vue3 + Vite', 'Docker Compose']
+    return ['Spring Boot 3', 'MyBatis-Plus', 'LangChain4j', 'Qwen 3.7 Plus', 'Vue 3 + Vite', 'Docker Compose']
+  } else if (projectId.value === 'distributed-im') {
+    return ['Spring Boot 3', 'Netty', 'Protobuf', 'WebSocket', 'Redis', 'RabbitMQ']
+  } else if (projectId.value === 'agentflow-contribution') {
+    return ['Spring Boot 3', 'Python Worker', 'PostgreSQL', 'Redis', 'SSE', 'Multi-tenant']
   }
   return []
 })
@@ -255,8 +248,8 @@ const projectActions = computed<ProjectAction[]>(() => {
     return [
       {
         label: 'GitHub',
-        href: 'https://github.com/citen-xx/springAi-compus-brillant-helper',
-        icon: '→',
+        href: 'https://github.com/citen-xx/citen-Campus-Intelligent-Knowledge-Base',
+        icon: '->',
         variant: 'secondary'
       }
     ]
@@ -266,8 +259,8 @@ const projectActions = computed<ProjectAction[]>(() => {
     return [
       {
         label: 'GitHub',
-        href: 'https://github.com/citen-xx/citen-compus-dispatch',
-        icon: '→',
+        href: 'https://github.com/citen-xx/citen-Campus-Laboratory-Resource-Allocation',
+        icon: '->',
         variant: 'secondary'
       }
     ]
@@ -278,13 +271,41 @@ const projectActions = computed<ProjectAction[]>(() => {
       {
         label: '在线演示',
         href: 'http://www.lyhcodexsimplehelper.top',
-        icon: '↗',
+        icon: '->',
         variant: 'primary'
       },
       {
         label: 'GitHub',
         href: 'https://github.com/citen-xx/S1mple-code-helping-qwen',
-        icon: '→',
+        icon: '->',
+        variant: 'secondary'
+      }
+    ]
+  }
+
+  if (projectId.value === 'distributed-im') {
+    return [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/citen-xx/MyWildFireChat',
+        icon: '->',
+        variant: 'secondary'
+      }
+    ]
+  }
+
+  if (projectId.value === 'agentflow-contribution') {
+    return [
+      {
+        label: '查看合并 PR',
+        href: 'https://github.com/Emiyaaaaa/HiveMind/pull/49',
+        icon: '->',
+        variant: 'primary'
+      },
+      {
+        label: '个人 Fork',
+        href: 'https://github.com/citen-xx/HiveMind',
+        icon: '->',
         variant: 'secondary'
       }
     ]

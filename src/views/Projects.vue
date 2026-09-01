@@ -6,7 +6,7 @@
           项目大厅
         </h1>
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-          <!-- 项目一：校园智能知识库助手 -->
+          <!-- 项目一：校园智能知识库问答平台 -->
           <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-700 hover:border-blue-500/50 group">
             <div class="h-40 bg-gradient-to-r from-blue-600 to-purple-700 flex items-center justify-center relative overflow-hidden">
               <div class="text-white text-3xl font-bold z-10">
@@ -17,40 +17,40 @@
             </div>
             <div class="p-8">
               <h2 class="text-2xl font-semibold mb-4 group-hover:text-blue-400 transition-colors duration-300">
-                校园智能知识库助手
+                校园智能知识库问答平台
               </h2>
               <div class="text-gray-400 mb-6 space-y-4">
                 <p class="leading-relaxed">
-                  针对校园教务咨询场景开发的 AI 问答系统，旨在将复杂的教务规章制度、私有知识文档与传统查询 API 整合进大模型对话中，形成从知识检索到业务办理的闭环。
+                  基于 RuoYi-Vue、Spring Boot 3 与独立 Python Agent 构建的校园知识问答和学生个人业务查询平台，覆盖公开知识检索、学生成绩与余额查询、文档管理和流式会话。
                 </p>
                 <div>
                   <h4 class="font-semibold text-gray-300 mb-2">核心工程亮点：</h4>
                   <ul class="list-disc pl-5 space-y-2">
-                    <li>通过 Spring AI 的 Function Calling 统一调度成绩查询、校园卡余额等传统 CRUD 接口，实现业务 API 工具化接入</li>
-                    <li>构建基于阿里云 OSS 的 RAG 私有知识库入库流水线，落库约 500+ 条校园规章向量数据，Top-K=3 召回后专有问答准确率由 35% 提升至 88%+</li>
-                    <li>基于 SSE 封装异步流式响应链路，将大模型首字响应时间控制在 400ms 到 600ms</li>
-                    <li>自研基于 Redis 的分布式会话记忆与 Token 截断机制，单节点 2G 堆内存下稳定支撑 150 到 200 级并发流式长连接</li>
+                    <li>采用 Java 门户与 Python Agent 双服务架构，分离认证、会话、缓存和 RAG 检索、Prompt 组装与模型流式生成职责</li>
+                    <li>公开问答通过 Redis 缓存、WebClient 代理与 RediSearch Top-K 检索输出带来源的 SSE 响应</li>
+                    <li>学生业务查询由 Java 侧绑定身份并控制工具白名单，Python 不接收或生成学生身份参数</li>
+                    <li>使用 Spring AI 建立文件 SHA-256 去重、OSS、Tika 解析、文本切分、Embedding 与 Redis VectorStore 入库链路</li>
                   </ul>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 mb-6">
                 <span class="bg-blue-900/50 text-blue-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Spring AI
+                  RuoYi-Vue
                 </span>
                 <span class="bg-purple-900/50 text-purple-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Redis Vector Store
+                  Spring Boot 3
                 </span>
                 <span class="bg-red-900/50 text-red-400 text-xs font-medium px-3 py-1 rounded-full">
-                  OSS
+                  Python Agent
                 </span>
                 <span class="bg-green-900/50 text-green-400 text-xs font-medium px-3 py-1 rounded-full">
-                  SSE
+                  Redis Stack
                 </span>
                 <span class="bg-sky-900/50 text-sky-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Function Calling
+                  RediSearch
                 </span>
                 <span class="bg-indigo-900/50 text-indigo-400 text-xs font-medium px-3 py-1 rounded-full">
-                  RuoYi
+                  SSE
                 </span>
               </div>
               <div class="flex flex-wrap gap-3">
@@ -62,7 +62,7 @@
                   <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </router-link>
                 <a
-                  href="https://github.com/citen-xx/springAi-compus-brillant-helper"
+                  href="https://github.com/citen-xx/citen-Campus-Intelligent-Knowledge-Base"
                   target="_blank"
                   rel="noreferrer"
                   class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg border border-gray-600 transition-all duration-300 inline-flex items-center gap-2"
@@ -74,7 +74,7 @@
             </div>
           </div>
 
-          <!-- 项目二：校园信息实验室资源调度与预约系统 -->
+          <!-- 项目二：实验室资源预约与库存同步平台 -->
           <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-700 hover:border-green-500/50 group">
             <div class="h-40 bg-gradient-to-r from-green-600 to-teal-700 flex items-center justify-center relative overflow-hidden">
               <div class="text-white text-3xl font-bold z-10">
@@ -85,37 +85,37 @@
             </div>
             <div class="p-8">
               <h2 class="text-2xl font-semibold mb-4 group-hover:text-green-400 transition-colors duration-300">
-                校园信息实验室资源调度与预约系统
+                实验室资源预约与库存同步平台
               </h2>
               <div class="text-gray-400 mb-6 space-y-4">
                 <p class="leading-relaxed">
-                  针对校园内计算中心与实验室资源高度紧缺、预约抢占常伴随瞬时高并发流量的业务痛点，开发分布式微服务调度中台，实现实体座位与虚拟算力等异构资源的高效分配与实时履约。
+                  面向实验室工位、设备和计算节点的预约平台。用户按日期和时间段预约资源，在确认期限内完成确认；未确认预约会自动过期并释放占用。
                 </p>
                 <div>
                   <h4 class="font-semibold text-gray-300 mb-2">核心工程亮点：</h4>
                   <ul class="list-disc pl-5 space-y-2">
-                    <li>采用 Redis + Lua 预扣减与 Redisson 分布式锁组合治理秒杀级并发预约，JMeter 500 瞬时并发下单机抢座接口 QPS 峰值达到 1200+，核心逻辑 P99 延迟稳定在 50ms 内</li>
-                    <li>基于 RabbitMQ 进行异步削峰与超时关单处理，将数据库瞬时写入 QPS 从 1000 压平至约 100</li>
-                    <li>引入策略模式与工厂路由抽象实体座位和虚拟算力点分配差异，提升资源调度引擎扩展性</li>
-                    <li>通过 Spring Cloud Gateway + JWT + WebSocket 打通统一鉴权、无状态上下文透传与预约结果实时推送链路</li>
+                    <li>通过 Redis Lua 原子校验重复时间段、按分钟容量与预约元数据，并将成功预约写入 Redis Stream</li>
+                    <li>使用 Redis Stream 异步落库、Redisson 锁和 MySQL 条件更新处理幂等、竞态与失败补偿</li>
+                    <li>采用 RabbitMQ TTL + DLX 处理超时预约，结合发布确认、重发与定时恢复任务兜底</li>
+                    <li>由 Gateway 校验 Redis Token 并透传用户身份，WebSocket 在事务提交后推送预约状态</li>
                   </ul>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 mb-6">
                 <span class="bg-cyan-900/50 text-cyan-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Spring Cloud
+                  Spring Boot
                 </span>
                 <span class="bg-red-900/50 text-red-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Redis
+                  Gateway + Nacos
                 </span>
                 <span class="bg-rose-900/50 text-rose-400 text-xs font-medium px-3 py-1 rounded-full">
-                  RabbitMQ
+                  Redis Stream
                 </span>
                 <span class="bg-blue-900/50 text-blue-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Redisson
+                  RabbitMQ TTL + DLX
                 </span>
                 <span class="bg-amber-900/50 text-amber-400 text-xs font-medium px-3 py-1 rounded-full">
-                  Lua
+                  Redisson + Lua
                 </span>
                 <span class="bg-emerald-900/50 text-emerald-400 text-xs font-medium px-3 py-1 rounded-full">
                   WebSocket
@@ -130,7 +130,7 @@
                   <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </router-link>
                 <a
-                  href="https://github.com/citen-xx/citen-compus-dispatch"
+                  href="https://github.com/citen-xx/citen-Campus-Laboratory-Resource-Allocation"
                   target="_blank"
                   rel="noreferrer"
                   class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg border border-gray-600 transition-all duration-300 inline-flex items-center gap-2"
@@ -167,10 +167,10 @@
                 <div>
                   <h4 class="font-semibold text-gray-300 mb-2">核心技术亮点：</h4>
                   <ul class="list-disc pl-5 space-y-2">
-                    <li>集成 LangChain4j 对接阿里云通义千问大模型，围绕错误代码、异常堆栈与运行上下文生成结构化调试建议，平均响应耗时控制在 2 到 3 秒</li>
-                    <li>基于 ProcessBuilder 构建 Java / C++ 代码编译运行与标准输出比对链路，支撑轻量级在线判题</li>
-                    <li>针对沙箱执行与大模型推理的长耗时链路，采用自定义线程池进行异步化重构，降低高并发提交下的工作线程耗尽风险</li>
-                    <li>采用 Vue3 + Vite 前端、Vercel 边缘发布与阿里云 Docker Compose 后端部署，完成跨云前后端分离上线</li>
+                  <li>提供题目和测试用例管理，以及 Java / C++ 的简易编译运行与判题能力</li>
+                  <li>通过 LangChain4j 对接 DashScope Qwen，基于题目、错误代码和错误输出提供 SSE 流式辅导</li>
+                  <li>前端使用 Vue 3、TailwindCSS 与 Monaco Editor 提供代码编辑和判题交互</li>
+                  <li>支持 Docker Compose 一键编排，前端可通过 Vercel 将 /api 请求代理至后端</li>
                   </ul>
                 </div>
                 <p class="text-sm text-cyan-300 break-all">
@@ -188,7 +188,7 @@
                   LangChain4j
                 </span>
                 <span class="bg-violet-900/50 text-violet-400 text-xs font-medium px-3 py-1 rounded-full">
-                  DashScope
+                  Qwen 3.7 Plus
                 </span>
                 <span class="bg-cyan-900/50 text-cyan-400 text-xs font-medium px-3 py-1 rounded-full">
                   Vue3 + Vite
@@ -221,6 +221,142 @@
                   class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg border border-gray-600 transition-all duration-300 inline-flex items-center gap-2"
                 >
                   GitHub
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 项目四：分布式即时通讯服务 -->
+          <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-700 hover:border-fuchsia-500/50 group">
+            <div class="h-40 bg-gradient-to-r from-fuchsia-600 to-cyan-700 flex items-center justify-center relative overflow-hidden">
+              <div class="text-white text-3xl font-bold z-10">
+                Distributed IM
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-br from-fuchsia-600/30 to-cyan-700/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="absolute top-0 right-0 w-20 h-20 bg-white/10 backdrop-blur-sm rounded-bl-full"></div>
+            </div>
+            <div class="p-8">
+              <h2 class="text-2xl font-semibold mb-4 group-hover:text-fuchsia-400 transition-colors duration-300">
+                分布式即时通讯服务
+              </h2>
+              <div class="text-gray-400 mb-6 space-y-4">
+                <p class="leading-relaxed">
+                  基于 Spring Boot、Netty、WebSocket 与 Protobuf 的分布式 IM Server 学习项目，聚焦长连接、多设备会话、可靠投递、消息同步和跨节点实时路由。
+                </p>
+                <div>
+                  <h4 class="font-semibold text-gray-300 mb-2">核心工程亮点：</h4>
+                  <ul class="list-disc pl-5 space-y-2">
+                    <li>Netty TCP 长连接使用 Protobuf 协议、心跳与 JWT CONNECT 鉴权；浏览器通过 WebSocket JSON 适配复用消息服务</li>
+                    <li>以设备粒度维护 Session，通过 connectionId 归属校验避免旧连接断开时误删新连接状态</li>
+                    <li>通过 ACK、有限重试、客户端去重与基于 Sequence 的增量同步实现 At-Least-Once 投递与断线恢复</li>
+                    <li>Redis 维护在线路由和短期投递状态，RabbitMQ 仅负责跨节点实时转发，MySQL 保存消息事实源</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="bg-fuchsia-900/50 text-fuchsia-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Spring Boot 3
+                </span>
+                <span class="bg-violet-900/50 text-violet-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Netty
+                </span>
+                <span class="bg-cyan-900/50 text-cyan-400 text-xs font-medium px-3 py-1 rounded-full">
+                  WebSocket
+                </span>
+                <span class="bg-amber-900/50 text-amber-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Protobuf
+                </span>
+                <span class="bg-red-900/50 text-red-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Redis
+                </span>
+                <span class="bg-rose-900/50 text-rose-400 text-xs font-medium px-3 py-1 rounded-full">
+                  RabbitMQ
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <router-link
+                  to="/project/distributed-im"
+                  class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-fuchsia-600/20 inline-flex items-center gap-2"
+                >
+                  查看详情
+                  <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                </router-link>
+                <a
+                  href="https://github.com/citen-xx/MyWildFireChat"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg border border-gray-600 transition-all duration-300 inline-flex items-center gap-2"
+                >
+                  GitHub
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 项目五：AgentFlow 开源贡献 -->
+          <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-700 hover:border-emerald-500/50 group">
+            <div class="h-40 bg-gradient-to-r from-emerald-600 to-sky-700 flex items-center justify-center relative overflow-hidden">
+              <div class="text-white text-3xl font-bold z-10 text-center px-4">
+                Open Source PR
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-br from-emerald-600/30 to-sky-700/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="absolute top-0 right-0 w-20 h-20 bg-white/10 backdrop-blur-sm rounded-bl-full"></div>
+            </div>
+            <div class="p-8">
+              <h2 class="text-2xl font-semibold mb-4 group-hover:text-emerald-400 transition-colors duration-300">
+                AgentFlow 多租户鉴权开源贡献
+              </h2>
+              <div class="text-gray-400 mb-6 space-y-4">
+                <p class="leading-relaxed">
+                  向开源多智能体运行时项目 AgentFlow（GitHub 仓库名：HiveMind）提交并合并多租户 API Key 鉴权能力，覆盖 Java API、Python 服务、数据模型与测试。
+                </p>
+                <div>
+                  <h4 class="font-semibold text-gray-300 mb-2">贡献内容：</h4>
+                  <ul class="list-disc pl-5 space-y-2">
+                    <li>新增可配置的多租户 API Key 鉴权和角色访问控制，保护需要授权的 API 端点</li>
+                    <li>为 Agent 与 Run 数据模型增加 tenant_id，并在查询与接口层落实租户隔离</li>
+                    <li>同步 Java Spring Boot API、Python FastAPI 服务、数据库迁移、环境变量与接口测试</li>
+                    <li>PR #49 已被上游合并，改动涉及 44 个文件，新增 1136 行代码</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="bg-emerald-900/50 text-emerald-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Spring Boot 3
+                </span>
+                <span class="bg-sky-900/50 text-sky-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Python Worker
+                </span>
+                <span class="bg-violet-900/50 text-violet-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Python
+                </span>
+                <span class="bg-blue-900/50 text-blue-400 text-xs font-medium px-3 py-1 rounded-full">
+                  PostgreSQL
+                </span>
+                <span class="bg-red-900/50 text-red-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Redis
+                </span>
+                <span class="bg-yellow-900/50 text-yellow-400 text-xs font-medium px-3 py-1 rounded-full">
+                  Multi-tenant
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <router-link
+                  to="/project/agentflow-contribution"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-emerald-600/20 inline-flex items-center gap-2"
+                >
+                  查看详情
+                  <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                </router-link>
+                <a
+                  href="https://github.com/Emiyaaaaa/HiveMind/pull/49"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg border border-gray-600 transition-all duration-300 inline-flex items-center gap-2"
+                >
+                  查看合并 PR
                   <span>→</span>
                 </a>
               </div>
