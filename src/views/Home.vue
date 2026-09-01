@@ -52,7 +52,7 @@
                 <span class="bg-gray-700/80  text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Vercel / Nginx</span>
               </div>
               <div class="mt-6 flex items-center gap-2">
-                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                  <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span class="text-green-400 text-sm font-medium">
                   目前可用
                 </span>
