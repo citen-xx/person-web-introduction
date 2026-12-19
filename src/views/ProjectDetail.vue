@@ -190,6 +190,33 @@
             <p>数据库迁移为 Agent、Run 增加 tenant_id，接口响应同步包含该字段。由数据模型、服务层与接口层共同维护隔离约束，而不是仅在前端或单一入口处进行判断。</p>
           </div>
 
+          <div v-else-if="projectId === 'agent-code-repair'">
+            <h2>项目背景</h2>
+            <p>面向 Java 项目缺陷修复场景设计的自动化代码修复系统，支持源码分析、修复规划、代码修改及自动化测试。系统以状态驱动的方式组织修复流程，并在安全隔离的工作区内完成多文件修改与验证。</p>
+
+            <h2>核心亮点</h2>
+            <ul>
+              <li><strong>状态驱动工作流与安全执行：</strong>基于状态驱动的工作流实现代码分析、修复规划、文件修改及自动测试闭环；设计多文件原子化修改、失败回滚、独立工作区隔离及基于执行进度的分阶段动态预算机制，控制异常修改与无效资源消耗。</li>
+              <li><strong>基于源码证据的修复决策：</strong>针对代码定位后持续探索、无法及时形成修复方案的问题，引入基于源码证据的修复规划机制，让修复决策有据可依，减少无效探索。</li>
+              <li><strong>可量化的修复效果：</strong>在 Defects4J 开发集两轮对照实验中，修复成功率由 43.3% 提升至 56.7%，平均 Token 消耗降低约 12%，项目通过 270 项自动化测试。</li>
+            </ul>
+
+            <h2>技术栈</h2>
+            <ul>
+              <li>工作流编排：Python、LangGraph</li>
+              <li>源码分析：Tree-sitter</li>
+              <li>构建与测试：Maven、Defects4J</li>
+              <li>运行环境：Docker 独立工作区隔离</li>
+            </ul>
+
+            <h2>实现要点</h2>
+            <h3>修复闭环与风险控制</h3>
+            <p>工作流按代码分析、修复规划、文件修改、自动测试依次推进，每一步状态可追溯。多文件修改采用原子化提交，任一环节失败即回滚；所有操作在独立工作区内进行，避免污染原始代码。分阶段动态预算依据执行进度分配资源，抑制异常修改与无效消耗。</p>
+
+            <h3>效果验证边界</h3>
+            <p>成功率与 Token 消耗数据来自 Defects4J 开发集的两轮对照实验，用于验证修复规划机制相对基线的改进；270 项自动化测试用于回归验证系统自身行为，不代表在任意 Java 项目上的通用效果。</p>
+          </div>
+
           <div v-else>
             <p>项目不存在</p>
           </div>
@@ -224,6 +251,8 @@ const projectTitle = computed(() => {
     return '分布式即时通讯服务'
   } else if (projectId.value === 'agentflow-contribution') {
     return 'AgentFlow 多租户鉴权开源贡献'
+  } else if (projectId.value === 'agent-code-repair') {
+    return '自动代码修复系统'
   }
   return '项目详情'
 })
@@ -239,6 +268,8 @@ const projectTags = computed(() => {
     return ['Spring Boot 3', 'Netty', 'Protobuf', 'WebSocket', 'Redis', 'RabbitMQ']
   } else if (projectId.value === 'agentflow-contribution') {
     return ['Spring Boot 3', 'Python Worker', 'PostgreSQL', 'Redis', 'SSE', 'Multi-tenant']
+  } else if (projectId.value === 'agent-code-repair') {
+    return ['Python', 'LangGraph', 'Tree-sitter', 'Docker', 'Maven', 'Defects4J']
   }
   return []
 })
@@ -307,6 +338,17 @@ const projectActions = computed<ProjectAction[]>(() => {
         href: 'https://github.com/citen-xx/HiveMind',
         icon: '->',
         variant: 'secondary'
+      }
+    ]
+  }
+
+  if (projectId.value === 'agent-code-repair') {
+    return [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/citen-xx/Agent_code_help',
+        icon: '->',
+        variant: 'primary'
       }
     ]
   }

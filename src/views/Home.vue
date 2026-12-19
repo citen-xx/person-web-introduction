@@ -15,16 +15,12 @@
               Hi, 我是刘益华
             </h1>
             <p class="text-xl text-gray-300 mb-8">
-              聚焦 AI 应用开发、高并发后端与云端工程交付
+              Java 后端 / 全栈 / Agent 方向，聚焦高并发后端、数据库性能治理与 AI 应用落地
             </p>
             <div class="flex flex-wrap gap-4 mb-8">
-
               <router-link to="/projects" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/20">
                 查看项目
               </router-link>
-              <a href="/personresume.pdf" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-green-600/20">
-                查看简历
-              </a>
             </div>
             <div class="flex items-center gap-4">
               <a href="https://github.com/citen-xx" target="_blank" rel="noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors">
@@ -43,19 +39,142 @@
           <div class="lg:w-1/2">
             <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-gray-600 transition-colors">
               <p class="text-gray-300 leading-relaxed">
-                GPA 4.5，持有华为云 HCCDP-AI 认证。具备 Spring AI、LangChain4j、RAG、Function Calling 与高并发后端工程实践经验，能独立完成从系统设计、核心编码、云端部署到线上联调的完整交付闭环。
+                两段企业实习经历，覆盖电商供应链 WMS 与微服务业务开发，实战于退货入库闭环、MySQL 锁竞争治理与长事务拆分。GPA 4.5，持有华为云 HCCDP-AI 认证，具备 Spring AI、LangChain4j、RAG 与 Function Calling 应用落地经验，能独立完成从系统设计、核心编码到云端部署的完整交付闭环。
               </p>
               <div class="mt-6 flex flex-wrap gap-2">
                 <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Spring AI / RAG</span>
+                <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">MySQL 性能治理</span>
                 <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">高并发调度</span>
                 <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Docker Compose</span>
-                <span class="bg-gray-700/80  text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Vercel / Nginx</span>
+                <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Vercel / Nginx</span>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                <a href="https://github.com/citen-xx" target="_blank" rel="noreferrer" class="flex items-center gap-2 text-gray-400 hover:text-blue-400 transition-colors">
+                  <span class="font-semibold text-gray-200">citen-xx</span>
+                  <span>GitHub</span>
+                  <span class="text-gray-500">· 6 个开源仓库</span>
+                </a>
+                <span class="text-gray-500">Java / 全栈 / Agent</span>
               </div>
               <div class="mt-6 flex items-center gap-2">
                      <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span class="text-green-400 text-sm font-medium">
                   目前可用
                 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实习经历区域 -->
+    <section id="experience" class="py-20 px-4 bg-gray-800/30 relative overflow-hidden">
+      <div class="container mx-auto max-w-6xl relative z-10">
+        <div class="text-center mb-16">
+          <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">EXPERIENCE</span>
+          <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+            实习经历
+          </h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">
+            从校园业务到电商供应链，在真实高并发场景中沉淀后端工程与性能优化能力
+          </p>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+          <!-- 时间轴竖线 -->
+          <div class="hidden md:block absolute left-[180px] top-4 bottom-4 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent"></div>
+
+          <!-- 实习一：上海美渠科技 -->
+          <div class="relative mb-10 md:pl-[220px] group">
+            <div class="hidden md:block absolute left-[169px] top-6 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-blue-500/20 group-hover:ring-blue-500/40 transition-all"></div>
+            <div class="hidden md:block absolute left-0 top-4 w-36 text-right">
+              <div class="text-blue-400 font-bold text-lg">2026.09 - 2026.12</div>
+            </div>
+            <div class="md:hidden mb-3 text-blue-400 font-bold">2026.09 - 2026.12</div>
+
+            <div class="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="text-xl md:text-2xl font-semibold text-gray-100 group-hover:text-blue-400 transition-colors">上海美渠科技有限公司</h3>
+                  <p class="text-blue-400 font-medium mt-1">Java 后端开发实习生</p>
+                </div>
+                <span class="bg-emerald-900/40 text-emerald-400 text-xs font-medium px-3 py-1.5 rounded-full border border-emerald-700/40">电商供应链 · WMS</span>
+              </div>
+              <p class="text-gray-300 text-sm leading-relaxed border-l-2 border-blue-500/60 pl-4 mb-6">
+                参与跨境电商 ERP/WMS 系统后端开发，涉及商品管理、库存管理、退货入库及第三方电商平台数据同步等核心业务模块。
+              </p>
+              <ul class="space-y-4">
+                <li class="flex gap-3">
+                  <span class="text-blue-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">跨系统业务开发：</strong>参与 ERP/WMS 接口对接及退货入库流程改造，涉及业务单据创建、库存批次管理、库存流水记录、接口查重及业务状态流转。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-blue-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">数据库性能优化：</strong>参与商品销售统计与库存管理功能开发，针对并发业务场景下的 MySQL 锁竞争、SQL 执行及事务边界问题进行分析与优化。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-blue-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">第三方平台集成：</strong>参与 SHEIN 平台商品同步功能开发与维护，涉及外部接口对接、批量数据处理、本地数据持久化及异常场景处理。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-blue-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">系统稳定性治理：</strong>基于 Spring 事务管理机制，分析业务调用链、事务传播及数据库连接池相关问题，优化业务逻辑与持久化职责划分。
+                  </p>
+                </li>
+              </ul>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">Spring Boot</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">ERP / WMS</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">MySQL 锁与事务</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">SHEIN 数据同步</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">连接池治理</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实习二：西安润宁数字科技 -->
+          <div class="relative group">
+            <div class="hidden md:block absolute left-[169px] top-6 w-3 h-3 rounded-full bg-purple-500 ring-4 ring-purple-500/20 group-hover:ring-purple-500/40 transition-all"></div>
+            <div class="hidden md:block absolute left-0 top-4 w-36 text-right">
+              <div class="text-purple-400 font-bold text-lg">2025.12 - 2026.02</div>
+            </div>
+            <div class="md:hidden mb-3 text-purple-400 font-bold">2025.12 - 2026.02</div>
+
+            <div class="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-purple-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="text-xl md:text-2xl font-semibold text-gray-100 group-hover:text-purple-400 transition-colors">西安润宁数字科技有限公司</h3>
+                  <p class="text-purple-400 font-medium mt-1">Java 后端开发实习生</p>
+                </div>
+                <span class="bg-sky-900/40 text-sky-400 text-xs font-medium px-3 py-1.5 rounded-full border border-sky-700/40">微服务 · 异步治理</span>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex gap-3">
+                  <span class="text-purple-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">业务接口开发：</strong>基于 Spring Boot 完成业务接口开发、参数校验、异常处理及前后端联调，定位解决接口调用中的业务问题。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-purple-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">异步任务优化：</strong>参与微服务业务开发，针对异步任务采用自定义线程池及拒绝策略，对异常任务进行兜底处理，提升系统稳定性。
+                  </p>
+                </li>
+              </ul>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">Spring Boot</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">参数校验</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">自定义线程池</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">拒绝策略 / 兜底</span>
               </div>
             </div>
           </div>

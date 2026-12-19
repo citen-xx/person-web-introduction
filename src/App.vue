@@ -9,13 +9,19 @@
           <a href="/" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
             TechPortfolio
           </a>
-          <div class="flex space-x-8">
+          <div class="flex items-center space-x-6 md:space-x-8">
             <router-link 
               to="/" 
               class="text-gray-300 hover:text-blue-400 font-medium transition-colors"
               active-class="text-blue-400"
             >
               首页
+            </router-link>
+            <router-link 
+              :to="{ path: '/', hash: '#experience' }" 
+              class="text-gray-300 hover:text-blue-400 font-medium transition-colors"
+            >
+              经历
             </router-link>
             <router-link 
               to="/projects" 
