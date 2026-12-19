@@ -22,25 +22,26 @@
                 查看项目
               </router-link>
             </div>
-            <div class="flex items-center gap-4">
-              <a href="https://github.com/citen-xx" target="_blank" rel="noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors">
-                <span class="text-sm">GH</span>
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/citen-xx" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" class="w-11 h-11 bg-gray-800/80 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-500/50 hover:bg-gray-700 transition-all duration-300">
+                <Github :size="19" :stroke-width="1.8" />
               </a>
-              <a href="https://lyhpersonweb.top" target="_blank" rel="noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors">
-                <span class="text-xs">WEB</span>
+              <a href="https://lyhpersonweb.top" target="_blank" rel="noreferrer" aria-label="个人网站" title="个人网站" class="w-11 h-11 bg-gray-800/80 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:text-purple-400 hover:border-purple-500/50 hover:bg-gray-700 transition-all duration-300">
+                <Globe :size="19" :stroke-width="1.8" />
               </a>
-              <a href="mailto:liuyihua2609@163.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors">
-                <span class="text-sm">@</span>
+              <a href="mailto:liuyihua2609@163.com" aria-label="邮箱" title="邮箱" class="w-11 h-11 bg-gray-800/80 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:bg-gray-700 transition-all duration-300">
+                <Mail :size="19" :stroke-width="1.8" />
               </a>
+              <span class="ml-2 text-sm text-gray-500 hidden sm:inline">欢迎交流与探讨</span>
             </div>
           </div>
           
           <!-- 右侧自我介绍 -->
           <div class="lg:w-1/2">
             <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-gray-600 transition-colors">
-              <p class="text-gray-300 leading-relaxed">
-                两段企业实习经历，覆盖电商供应链 WMS 与微服务业务开发，实战于退货入库闭环、MySQL 锁竞争治理与长事务拆分。GPA 4.5，持有华为云 HCCDP-AI 认证，具备 Spring AI、LangChain4j、RAG 与 Function Calling 应用落地经验，能独立完成从系统设计、核心编码到云端部署的完整交付闭环。
-              </p>
+          <p class="text-gray-300 leading-relaxed">
+            三段企业实习经历，覆盖电商供应链 WMS、微服务业务开发与业务系统工单/物流集成，实战于退货入库闭环、MySQL 锁竞争治理与异常工单自动化。GPA 4.5，持有华为云 HCCDP-AI 认证，具备 Spring AI、LangChain4j、RAG 与 Function Calling 应用落地经验，能独立完成从系统设计、核心编码到云端部署的完整交付闭环。
+          </p>
               <div class="mt-6 flex flex-wrap gap-2">
                 <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">Spring AI / RAG</span>
                 <span class="bg-gray-700/80 text-gray-200 text-xs font-medium px-3 py-1.5 rounded-full">MySQL 性能治理</span>
@@ -57,10 +58,8 @@
                 <span class="text-gray-500">Java / 全栈 / Agent</span>
               </div>
               <div class="mt-6 flex items-center gap-2">
-                     <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span class="text-green-400 text-sm font-medium">
-                  目前可用
-                </span>
+                <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
+                <span class="text-green-400 text-sm font-medium">目前可接受交流 / 内推机会</span>
               </div>
             </div>
           </div>
@@ -77,13 +76,13 @@
             实习经历
           </h2>
           <p class="text-gray-400 max-w-2xl mx-auto">
-            从校园业务到电商供应链，在真实高并发场景中沉淀后端工程与性能优化能力
+            从业务工单与物流集成，到电商供应链与微服务治理，在真实业务场景中沉淀后端工程与性能优化能力
           </p>
         </div>
 
         <div class="relative max-w-4xl mx-auto">
           <!-- 时间轴竖线 -->
-          <div class="hidden md:block absolute left-[180px] top-4 bottom-4 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent"></div>
+          <div class="hidden md:block absolute left-[175px] top-4 bottom-4 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/50 to-cyan-500/40"></div>
 
           <!-- 实习一：上海美渠科技 -->
           <div class="relative mb-10 md:pl-[220px] group">
@@ -141,7 +140,7 @@
           </div>
 
           <!-- 实习二：西安润宁数字科技 -->
-          <div class="relative group">
+          <div class="relative mb-10 group">
             <div class="hidden md:block absolute left-[169px] top-6 w-3 h-3 rounded-full bg-purple-500 ring-4 ring-purple-500/20 group-hover:ring-purple-500/40 transition-all"></div>
             <div class="hidden md:block absolute left-0 top-4 w-36 text-right">
               <div class="text-purple-400 font-bold text-lg">2025.12 - 2026.02</div>
@@ -175,6 +174,60 @@
                 <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">参数校验</span>
                 <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">自定义线程池</span>
                 <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">拒绝策略 / 兜底</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实习三：郑州绿城誉佳 -->
+          <div class="relative group">
+            <div class="hidden md:block absolute left-[169px] top-6 w-3 h-3 rounded-full bg-cyan-500 ring-4 ring-cyan-500/20 group-hover:ring-cyan-500/40 transition-all"></div>
+            <div class="hidden md:block absolute left-0 top-4 w-36 text-right">
+              <div class="text-cyan-400 font-bold text-lg">2025.07 - 2025.09</div>
+            </div>
+            <div class="md:hidden mb-3 text-cyan-400 font-bold">2025.07 - 2025.09</div>
+
+            <div class="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="text-xl md:text-2xl font-semibold text-gray-100 group-hover:text-cyan-400 transition-colors">郑州绿城誉佳</h3>
+                  <p class="text-cyan-400 font-medium mt-1">Java 开发实习生</p>
+                </div>
+                <span class="bg-amber-900/40 text-amber-400 text-xs font-medium px-3 py-1.5 rounded-full border border-amber-700/40">业务系统 · 工单 / 物流</span>
+              </div>
+              <p class="text-gray-300 text-sm leading-relaxed border-l-2 border-cyan-500/60 pl-4 mb-6">
+                参与公司业务管理系统后端开发与维护，涉及业务工单管理、异常处理、物流信息同步及第三方平台接口对接等功能模块。
+              </p>
+              <ul class="space-y-4">
+                <li class="flex gap-3">
+                  <span class="text-cyan-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">异常工单自动化：</strong>针对业务异常依赖人工识别及工单创建的问题，参与异常工单自动生成流程改造，基于业务规则实现异常判断与工单自动创建，减少重复性人工操作，提升异常业务处理效率。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-cyan-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">跨系统接口集成：</strong>针对物流轨迹信息实时同步需求，完成第三方物流轨迹推送接口对接，实现物流数据接收、解析、字段转换及业务信息更新，完善跨系统数据交互链路，提高物流信息同步的及时性。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-cyan-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">业务功能迭代：</strong>针对现有业务系统功能完善及日常需求变更，参与业务接口开发、数据校验及处理逻辑优化，协助完成系统功能迭代与异常问题修复。
+                  </p>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-cyan-400 mt-0.5 flex-shrink-0">▸</span>
+                  <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-gray-100">系统维护与稳定性：</strong>针对业务运行过程中出现的数据异常及接口调用问题，通过日志分析、代码排查及功能联调定位问题，完善相关业务处理逻辑，降低异常情况对业务流程的影响。
+                  </p>
+                </li>
+              </ul>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">Java</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">Spring Boot</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">SSM</span>
+                <span class="bg-gray-700/60 text-gray-300 text-xs px-2.5 py-1 rounded-md">SQL</span>
               </div>
             </div>
           </div>
@@ -435,6 +488,7 @@
 </template>
 
 <script setup lang="ts">
+import { Github, Globe, Mail } from 'lucide-vue-next'
 </script>
 
 <style scoped>
